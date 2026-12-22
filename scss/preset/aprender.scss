@@ -38,16 +38,12 @@ $warning-outline: #a6670e;
 // Tables
 $table-accent-bg: rgba($black, .03) !default;
 
-// Options
-$enable-responsive-font-sizes: true !default;
-
 // Body. Height is set before importing Moodle so drawer offsets use it.
 $navbar-height: 100px !default;
 $main-inner-max-width: 1100px !default;
 
 // Fonts
 $font-size-base: 0.9375rem !default;
-$rfs-base-font-size: 0.9rem !default;
 $headings-font-weight:   700 !default;
 
 // Navbar
@@ -58,11 +54,9 @@ $navbar-light-hover-color:          rgba($black, .9) !default;
 // Breadcrumbs
 $breadcrumb-padding-y:              .5rem !default;
 $breadcrumb-padding-x:              0 !default;
-$breadcrumb-item-padding:           .5rem !default;
 $breadcrumb-margin-bottom:          0 !default;
 $breadcrumb-bg:                     transparent !default;
 $breadcrumb-divider: "/" !default;
-$breadcrumb-divider-rtl: "/" !default;
 
 // Alerts
 $alert-border-width:                0 !default;
@@ -74,11 +68,6 @@ $toast-color:                       $white !default;
 $toast-background-color:            rgba($gray-900, .95) !default;
 $toast-header-color:                $gray-100 !default;
 $toast-header-background-color:     rgba($white, .1) !default;
-
-// Custom control size
-$custom-control-indicator-size: 1.25rem;
-
-$input-btn-focus-color: rgba($primary, .75) !default;
 
 // Prefix for colour-mode custom properties. Must be set before Bootstrap.
 $prefix: bs- !default;
@@ -176,8 +165,21 @@ a:not([class]) {
     }
 }
 
-.nav-tabs .nav-link {
+.nav-tabs .nav-link,
+.secondary-navigation .mds-nav-pill,
+.secondary-navigation .mds-nav-pill:visited {
     color: var(--secondary);
+}
+
+.secondary-navigation .mds-nav-pill {
+    &.active,
+    &.mds-nav-pill--selected,
+    &.mds-nav-pill--selected:visited,
+    &[aria-current="page"],
+    &:hover,
+    &:focus {
+        color: var(--secondary);
+    }
 }
 
 // Reset the default styling back to the bootstrap defaults for
@@ -289,18 +291,23 @@ body.pagelayout-login {
 
     .primary-navigation {
         .nav-item {
-            .nav-link {
+            .nav-link,
+            .mds-nav-pill,
+            .mds-nav-pill:visited {
                 color: var(--secondaryreverse);
                 opacity: 0.8;
                 font-weight: 300;
 
-                &.active {
+                &.active,
+                &.mds-nav-pill--selected,
+                &[aria-current="page"] {
                     opacity: 1;
                     font-weight: normal;
                 }
 
                 &.active:focus,
                 &.active:hover,
+                &.mds-nav-pill--selected:visited,
                 &:focus,
                 &:hover {
                     border-bottom-color: var(--secondary);
@@ -315,13 +322,15 @@ body.pagelayout-login {
 
     #usernavigation {
         .popover-region,
-        .simplesearchform {
+        .simplesearchform,
+        .search-input-inline {
             display: flex;
             align-items: center;
             height: $navbar-height;
         }
 
         .btn[data-action="opensearch"],
+        .search-toggle,
         .nav-link {
             background-color: transparent !important;
             color: var(--secondaryreverse) !important;
@@ -367,7 +376,9 @@ body.pagelayout-login {
         }
 
         #lang-menu-toggle,
-        .langbutton {
+        .langbutton,
+        #colourmode-menu-toggle,
+        .colourmodemenu .dropdown-toggle {
             color: $white;
         }
     }
@@ -389,9 +400,37 @@ body.pagelayout-login {
         }
     }
 
+    #usernavigation .search-input-inline {
+        .searchform-navbar {
+            .input-group-text,
+            .form-control {
+                background-color: var(--secondary);
+                color: var(--secondaryreverse);
+            }
+
+            .form-control::placeholder {
+                color: var(--secondaryreverse);
+            }
+        }
+
+        &.expanded {
+            background-color: var(--secondary);
+
+            .searchform-navbar {
+                .input-group-text,
+                .form-control,
+                .search-close {
+                    background-color: var(--secondary);
+                    color: var(--secondaryreverse);
+                }
+            }
+        }
+    }
+
     .editmode-switch-form {
         .input-group label,
-        .text-primary {
+        .text-primary,
+        .mds-switch-label {
             color: $white !important;
         }
 

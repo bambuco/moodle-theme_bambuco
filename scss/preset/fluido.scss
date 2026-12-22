@@ -38,15 +38,11 @@ $warning-outline: #a6670e;
 // Tables
 $table-accent-bg: rgba($black, .03) !default;
 
-// Options
-$enable-responsive-font-sizes: true !default;
-
 // Body. Height is set before importing Moodle so drawer offsets use it.
 $navbar-height: 100px !default;
 
 // Fonts
 $font-size-base: 0.9375rem !default;
-$rfs-base-font-size: 0.9rem !default;
 $headings-font-weight:   700 !default;
 
 // Navbar
@@ -57,11 +53,9 @@ $navbar-light-hover-color:          rgba($black, .9) !default;
 // Breadcrumbs
 $breadcrumb-padding-y:              .5rem !default;
 $breadcrumb-padding-x:              0 !default;
-$breadcrumb-item-padding:           .5rem !default;
 $breadcrumb-margin-bottom:          0 !default;
 $breadcrumb-bg:                     transparent !default;
 $breadcrumb-divider: "/" !default;
-$breadcrumb-divider-rtl: "/" !default;
 
 // Alerts
 $alert-border-width:                0 !default;
@@ -73,11 +67,6 @@ $toast-color:                       $white !default;
 $toast-background-color:            rgba($gray-900, .95) !default;
 $toast-header-color:                $gray-100 !default;
 $toast-header-background-color:     rgba($white, .1) !default;
-
-// Custom control size
-$custom-control-indicator-size: 1.25rem;
-
-$input-btn-focus-color: rgba($primary, .75) !default;
 
 // Prefix for colour-mode custom properties. Must be set before Bootstrap.
 $prefix: bs- !default;
@@ -212,8 +201,8 @@ a:not([class]) {
     }
 }
 
-// Custom login page
-.login-container {
+// Custom login page. Scope to the traditional wrapper so the two-column layout keeps Boost's form.
+.login-wrapper .login-container {
     background-color: transparent;
     color: var(--primaryreverse);
     box-shadow: none;
@@ -362,27 +351,31 @@ a:not([class]) {
     }
 
     .primary-navigation {
-        .navbar-nav {
-            // Only first level items.
-            > .nav-item {
-                height: $navbar-height + 1px;
-            }
-        }
-
         .nav-item {
             display: flex;
             align-items: center;
 
-            .nav-link {
+            .nav-link,
+            .mds-nav-pill,
+            .mds-nav-pill:visited {
                 color: var(--primaryreverse);
                 background-color: var(--primary);
                 position: relative;
-                height: 10px;
                 padding: 13px;
                 border-radius: $border-radius;
+            }
 
+            .nav-link {
+                height: 10px;
+            }
+
+            .nav-link,
+            .mds-nav-pill {
                 &.active:focus,
                 &.active:hover,
+                &.mds-nav-pill--selected,
+                &.mds-nav-pill--selected:visited,
+                &[aria-current="page"],
                 &:focus,
                 &:hover {
                     background-color: var(--activedefault);
@@ -393,15 +386,16 @@ a:not([class]) {
     }
 
     #usernavigation {
-
         .popover-region,
-        .simplesearchform {
+        .simplesearchform,
+        .search-input-inline {
             display: flex;
             align-items: center;
             height: $navbar-height;
         }
 
         .btn[data-action="opensearch"],
+        .search-toggle,
         .nav-link {
             background-color: var(--primary) !important;
             color: var(--primaryreverse);
@@ -417,22 +411,28 @@ a:not([class]) {
             }
         }
 
-        .usermenu .login a {
-            background-color: var(--activedefault);
-            color: var(--activereverse);
-            border-radius: $border-radius;
-            padding: 5px 20px;
-            margin-left: 5px;
-            font-weight: bold;
-
-            &:hover {
-                background-color: var(--secondary);
-                color: var(--secondaryreverse);
-                text-decoration: none;
+        .usermenu {
+            .userfirstname {
+                color: var(--primaryreverse);
             }
 
-            &:focus {
-                box-shadow: none;
+            .login a {
+                background-color: var(--activedefault);
+                color: var(--activereverse);
+                border-radius: $border-radius;
+                padding: 5px 20px;
+                margin-left: 5px;
+                font-weight: bold;
+
+                &:hover {
+                    background-color: var(--secondary);
+                    color: var(--secondaryreverse);
+                    text-decoration: none;
+                }
+
+                &:focus {
+                    box-shadow: none;
+                }
             }
         }
 
@@ -450,12 +450,17 @@ a:not([class]) {
         }
 
         #lang-menu-toggle,
-        .langbutton {
+        .langbutton,
+        #colourmode-menu-toggle,
+        .colourmodemenu .dropdown-toggle {
             color: var(--primaryreverse);
         }
     }
 
     .simplesearchform {
+        border-radius: 20px;
+        border: 1px solid var(--primaryreverse);
+
         .collapse.show,
         .collapsing {
             background-color: var(--primary);
@@ -472,8 +477,39 @@ a:not([class]) {
         }
     }
 
+    &.fixed-top #usernavigation .search-input-inline {
+        .searchform-navbar {
+            border-radius: 20px;
+            border: 1px solid var(--primaryreverse);
+
+            .input-group-text,
+            .form-control {
+                background-color: var(--primary);
+                color: var(--primaryreverse);
+            }
+
+            .form-control::placeholder {
+                color: var(--primaryreverse);
+            }
+        }
+
+        &.expanded {
+            background-color: var(--primary);
+
+            .searchform-navbar {
+                .input-group-text,
+                .form-control,
+                .search-close {
+                    background-color: var(--primary);
+                    color: var(--primaryreverse);
+                }
+            }
+        }
+    }
+
     .editmode-switch-form {
-        .text-primary {
+        .text-primary,
+        .mds-switch-label {
             color: var(--activedefault) !important;
         }
 
@@ -702,23 +738,29 @@ a:not([class]) {
     background-color: var(--primary);
     border-bottom: 1px solid var(--primaryreverse);
 
-    .navigation.moremenu {
+    .navigation.moremenu,
+    .navigation.secondarynav-tabbar {
         background-color: transparent;
         border: none;
         margin: 0;
     }
 
-    .nav-tabs {
+    .nav-tabs,
+    .more-nav {
         background-color: var(--primary) !important;
-        border-bottom: 1px solid var(--secondary) !important;
 
-        .nav-link {
+        .nav-link,
+        .mds-nav-pill,
+        .mds-nav-pill:visited {
             color: var(--primaryreverse);
             border-bottom: 3px solid transparent;
             background-color: transparent;
 
             &:focus,
             &.active,
+            &.mds-nav-pill--selected,
+            &.mds-nav-pill--selected:visited,
+            &[aria-current="page"],
             &:hover {
                 color: var(--activedefault);
                 background-color: transparent;
@@ -730,7 +772,8 @@ a:not([class]) {
 
 .drawer {
     #courseindexdrawercontrols {
-        .btn.btn-icon {
+        .btn.btn-icon,
+        .courseindex-collapsemenu {
             color: var(--primaryreverse);
 
             &:focus,
@@ -1161,7 +1204,6 @@ a:not([class]) {
     background-color: var(--secondary);
     color: var(--secondaryreverse);
 
-    > h4,
     .modal-title {
         color: var(--secondaryreverse) !important;
         width: 100%;
@@ -1169,7 +1211,6 @@ a:not([class]) {
         font-style: normal;
     }
 
-    .close,
     .btn-close {
         color: var(--secondaryreverse);
         opacity: 1;
@@ -1216,12 +1257,14 @@ a:not([class]) {
     }
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 991.98px) {
     #page.drawers {
         padding-left: 0;
         padding-right: 0;
     }
+}
 
+@media (min-width: 768px) and (max-width: 1023px) {
     .block_kamaleon.design-cesbootstrapcarousel {
 
         .contenedor-bn {
@@ -1279,6 +1322,26 @@ a:not([class]) {
         .texto-bn-bold {
             font-size: 40px !important;
             line-height: 45px !important;
+        }
+    }
+}
+
+@media (min-width: 576px) {
+    #page-wrapper #page {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    #page-my-index,
+    #page-site-index {
+        .drawer-toggles .drawer-right-toggle {
+            left: auto;
+            right: 0;
+        }
+
+        &:has(#page.drawers.show-drawer-right):not(:has(#page.drawers.show-drawer-left)) .drawer.drawer-right.show {
+            left: auto;
+            right: 15px;
         }
     }
 }

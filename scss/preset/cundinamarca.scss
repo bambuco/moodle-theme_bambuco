@@ -38,16 +38,12 @@ $warning-outline: #a6670e;
 // Tables
 $table-accent-bg: rgba($black, .03) !default;
 
-// Options
-$enable-responsive-font-sizes: true !default;
-
 // Body. Height is set before importing Moodle so drawer offsets use it.
 $navbar-height: 100px !default;
 $main-inner-max-width: 1100px !default;
 
 // Fonts
 $font-size-base: 0.9375rem !default;
-$rfs-base-font-size: 0.9rem !default;
 $headings-font-weight:   700 !default;
 
 // Navbar
@@ -58,11 +54,9 @@ $navbar-light-hover-color:          rgba($black, .9) !default;
 // Breadcrumbs
 $breadcrumb-padding-y:              .5rem !default;
 $breadcrumb-padding-x:              0 !default;
-$breadcrumb-item-padding:           .5rem !default;
 $breadcrumb-margin-bottom:          0 !default;
 $breadcrumb-bg:                     transparent !default;
 $breadcrumb-divider: "/" !default;
-$breadcrumb-divider-rtl: "/" !default;
 
 // Alerts
 $alert-border-width:                0 !default;
@@ -74,11 +68,6 @@ $toast-color:                       $white !default;
 $toast-background-color:            rgba($gray-900, .95) !default;
 $toast-header-color:                $gray-100 !default;
 $toast-header-background-color:     rgba($white, .1) !default;
-
-// Custom control size
-$custom-control-indicator-size: 1.25rem;
-
-$input-btn-focus-color: rgba($primary, .75) !default;
 
 // Prefix for colour-mode custom properties. Must be set before Bootstrap.
 $prefix: bs- !default;
@@ -254,7 +243,7 @@ a {
     font-style: italic;
 }
 // Custom login page
-.login-container {
+.login-wrapper .login-container {
     background: #fff;
     box-shadow: 0 0 20px 0 #00000040;
     padding: 40px 30px 20px;
@@ -373,8 +362,11 @@ a {
 // End of custom login page
 
 // Custom Navbar
-.moremenu .nav-link.active {
-    border-bottom-color: var(--secondary);
+.moremenu .nav-link.active,
+.secondary-navigation .mds-nav-pill--selected,
+.secondary-navigation .mds-nav-pill.active,
+.secondary-navigation .mds-nav-pill[aria-current="page"] {
+    border-bottom: 3px solid var(--secondary);
     font-weight: bold;
 }
 
@@ -392,14 +384,21 @@ a {
             display: flex;
             align-items: center;
 
-            .nav-link {
+            .nav-link,
+            .mds-nav-pill,
+            .mds-nav-pill:visited {
                 color: $white;
+                border-bottom: 3px solid transparent;
 
                 &.active:focus,
                 &.active:hover,
+                &.mds-nav-pill--selected,
+                &.mds-nav-pill--selected:visited,
+                &[aria-current="page"],
                 &:focus,
                 &:hover {
                     border-bottom-color: var(--secondary);
+                    color: $white;
                 }
             }
         }
@@ -407,13 +406,15 @@ a {
 
     #usernavigation {
         .popover-region,
-        .simplesearchform {
+        .simplesearchform,
+        .search-input-inline {
             display: flex;
             align-items: center;
             height: $navbar-height;
         }
 
         .btn[data-action="opensearch"],
+        .search-toggle,
         .nav-link {
             background-color: transparent !important;
             color: $white;
@@ -457,7 +458,9 @@ a {
         }
 
         #lang-menu-toggle,
-        .langbutton {
+        .langbutton,
+        #colourmode-menu-toggle,
+        .colourmodemenu .dropdown-toggle {
             color: $white;
         }
     }
@@ -479,9 +482,37 @@ a {
         }
     }
 
+    &.fixed-top #usernavigation .search-input-inline {
+        .searchform-navbar {
+            .input-group-text,
+            .form-control {
+                background-color: transparent;
+                color: $white;
+            }
+
+            .form-control::placeholder {
+                color: $white;
+            }
+        }
+
+        &.expanded {
+            background-color: var(--primary);
+
+            .searchform-navbar {
+                .input-group-text,
+                .form-control,
+                .search-close {
+                    background-color: var(--primary);
+                    color: var(--primaryreverse);
+                }
+            }
+        }
+    }
+
     .editmode-switch-form {
         .input-group label,
-        .text-primary {
+        .text-primary,
+        .mds-switch-label {
             color: $white !important;
         }
 
@@ -560,7 +591,9 @@ body:not(#page-site-index) {
 
         .primary-navigation {
             .nav-item {
-                .nav-link {
+                .nav-link,
+                .mds-nav-pill,
+                .mds-nav-pill:visited {
                     color: var(--primaryreverse);
                     background-color: var(--primary);
                 }
@@ -569,6 +602,7 @@ body:not(#page-site-index) {
 
         #usernavigation {
             .btn[data-action="opensearch"],
+            .search-toggle,
             .nav-link {
                 background-color: var(--primary) !important;
                 color: var(--primaryreverse);
@@ -599,7 +633,9 @@ body:not(#page-site-index) {
             }
 
             #lang-menu-toggle,
-            .langbutton {
+            .langbutton,
+            #colourmode-menu-toggle,
+            .colourmodemenu .dropdown-toggle {
                 color: var(--primaryreverse);
             }
         }
@@ -621,8 +657,36 @@ body:not(#page-site-index) {
             }
         }
 
+        &.fixed-top #usernavigation .search-input-inline {
+            .searchform-navbar {
+                .input-group-text,
+                .form-control {
+                    background-color: var(--primary);
+                    color: var(--primaryreverse);
+                }
+
+                .form-control::placeholder {
+                    color: var(--primaryreverse);
+                }
+            }
+
+            &.expanded {
+                background-color: var(--primary);
+
+                .searchform-navbar {
+                    .input-group-text,
+                    .form-control,
+                    .search-close {
+                        background-color: var(--primary);
+                        color: var(--primaryreverse);
+                    }
+                }
+            }
+        }
+
         .editmode-switch-form {
-            .text-primary {
+            .text-primary,
+            .mds-switch-label {
                 color: var(--activedefault) !important;
             }
 
@@ -658,7 +722,9 @@ body#page-site-index {
         position: absolute;
 
         .primary-navigation .nav-link,
+        .primary-navigation .mds-nav-pill,
         #usernavigation .nav-link,
+        #usernavigation .search-toggle,
         #usernavigation .btn[data-action="opensearch"] {
             background-color: transparent !important;
         }
@@ -1189,6 +1255,7 @@ body#page-site-index:not(.editing) {
     }
 
     .secondary-navigation .navigation .nav-tabs,
+    .secondary-navigation .navigation .more-nav,
     body.limitedwidth #page.drawers .main-inner {
         max-width: $main-inner-max-width;
     }
