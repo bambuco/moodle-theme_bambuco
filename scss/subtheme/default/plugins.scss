@@ -20,3 +20,19 @@
         gap: 10px;
     }
 }
+
+body:not(.editing) .block_uicustomcss {
+    border: none;
+    padding: 0;
+    margin: 0;
+
+    .card-text,
+    .card-body,
+    .card-footer,
+    .card-header {
+        /* stylelint-disable-next-line declaration-no-important */
+        padding: 0 !important;
+        /* stylelint-disable-next-line declaration-no-important */
+        margin: 0 !important;
+    }
+}

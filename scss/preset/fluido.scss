@@ -513,6 +513,10 @@ a:not([class]) {
             color: var(--activedefault) !important;
         }
 
+        .mds-switch-input:checked + .mds-switch-control .mds-switch-track {
+            background-color: var(--activedefault) !important;
+        }
+
         .custom-control-input:checked ~ .custom-control-label:before {
             border-color: var(--activedefault) !important;
         }
@@ -1244,6 +1248,8 @@ a:not([class]) {
         background-color: var(--secondary);
     }
 }
+
+
 
 @media (min-width: 768px) {
     .format-onetopic,
