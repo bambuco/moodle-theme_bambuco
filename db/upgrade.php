@@ -101,5 +101,15 @@ function xmldb_theme_bambuco_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2025111101, 'theme', 'bambuco');
     }
 
+    if ($oldversion < 2026122200) {
+        // Initialize new setting to avoid upgrade settings redirect loops.
+        if (get_config('theme_bambuco', 'drawertogglerstyle') === false) {
+            set_config('drawertogglerstyle', 'floating', 'theme_bambuco');
+        }
+
+        // Savepoint reached.
+        upgrade_plugin_savepoint(true, 2026122200, 'theme', 'bambuco');
+    }
+
     return true;
 }

@@ -246,6 +246,13 @@ class core_renderer extends \theme_boost\output\core_renderer {
             $additionalclasses = explode(' ', $additionalclasses);
         }
 
+        $drawertogglerstyle = get_config('theme_bambuco', 'drawertogglerstyle');
+        if ($drawertogglerstyle === 'anchored') {
+            $additionalclasses[] = 'bbco-drawers-anchored';
+        } else {
+            $additionalclasses[] = 'bbco-drawers-floating';
+        }
+
         $bodyattributes = ' id="' . $this->body_id() . '"';
         $coursewidthfield = get_config('theme_bambuco', 'coursewidthfield');
 

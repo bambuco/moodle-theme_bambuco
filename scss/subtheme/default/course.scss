@@ -209,6 +209,16 @@ body.courseheader-custom.course-header-column {
             }
         }
     }
+
+    body.bbco-drawers-floating.courseheader-custom.course-header-fullwidth {
+        &:has(#page.drawers.show-drawer-left):not(:has(#page.drawers.show-drawer-right)) .drawer.drawer-left.show,
+        .drawer-toggles .drawer-left-toggle {
+            left: 8px;
+            right: auto;
+            top: calc(var(--navbar-height) + 5px);
+            border-radius: 0;
+        }
+    }
 }
 
 @media (max-width: 992px) {

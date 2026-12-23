@@ -1,0 +1,211 @@
+// Restore the pre-5.3 edge-anchored drawers and toggles when the theme setting is Anchored.
+// Boost 5.3 only floats these beside the content on standard/limited-width pages at lg+.
+
+// Moodle 5.1 pill buttons flush to the window edge. Icons stay the current 5.3 ones.
+body.bbco-drawers-anchored {
+    .drawer-toggles {
+        .drawer-toggler {
+            .btn {
+                --#{$prefix}btn-border-radius: 200px;
+                --#{$prefix}btn-padding-x: 0;
+                --#{$prefix}btn-padding-y: 0;
+                margin: 0;
+                width: auto;
+                height: auto;
+                padding: 16px;
+                border-radius: 200px;
+                box-shadow: $box-shadow-sm;
+                transition: padding 200ms;
+
+                .icon {
+                    width: auto;
+                    height: auto;
+                }
+            }
+        }
+
+        .drawer-left-toggle .btn {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            padding-right: 14px;
+            padding-left: 10px;
+
+            &:hover {
+                padding-left: 20px;
+            }
+        }
+
+        .drawer-right-toggle .btn {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            padding-right: 10px;
+            padding-left: 14px;
+
+            &:hover {
+                padding-right: 20px;
+            }
+        }
+    }
+}
+
+@media (min-width: 992px) {
+    body.bbco-drawers-anchored {
+        &.pagelayout-standard,
+        &.limitedwidth {
+            #page.drawers .main-inner {
+                margin-top: 1.5rem;
+            }
+
+            #page.drawers {
+                padding-left: 3rem;
+                padding-right: 3rem;
+
+                &.show-drawer-left {
+                    margin-left: $drawer-left-width;
+                    margin-right: 0;
+                    padding-left: 0;
+                }
+
+                &.show-drawer-right {
+                    margin-left: 0;
+                    margin-right: $drawer-right-width;
+                    padding-right: 0;
+                }
+
+                &.show-drawer-left.show-drawer-right {
+                    margin-left: $drawer-left-width;
+                    margin-right: $drawer-right-width;
+                }
+            }
+
+            .drawer-toggles {
+                .drawer-toggler {
+                    top: calc(#{$navbar-height} + 1rem);
+                }
+
+                .drawer-left-toggle {
+                    left: 0;
+                    right: auto;
+                    transition: none;
+                }
+
+                .drawer-right-toggle {
+                    left: auto;
+                    right: 0;
+                    transition: none;
+                }
+            }
+
+            .drawer.drawer-left,
+            .drawer.drawer-right {
+                z-index: $zindex-sticky - 5;
+                top: $navbar-height;
+                height: calc(100vh - #{$navbar-height});
+                max-height: none;
+                border-radius: 0;
+                padding-bottom: $drawer-padding-y;
+
+                .drawerheader {
+                    padding-top: 0;
+
+                    .drawerheadertop {
+                        height: $navbar-height;
+                        padding-bottom: 0;
+                    }
+                }
+
+                .drawercontent {
+                    flex-basis: 0;
+                    overflow-y: auto;
+                }
+            }
+
+            .drawer.drawer-left {
+                left: calc(-#{$drawer-left-width} - 10px);
+                right: auto;
+                width: $drawer-left-width;
+                min-width: $drawer-left-width;
+                max-width: $drawer-left-width;
+                overflow: visible;
+                overscroll-behavior: auto;
+                transition: left 0.2s ease, top 0.2s ease, bottom 0.2s ease, visibility 0.2s ease;
+
+                &.show {
+                    left: 0;
+                    right: auto;
+                    width: $drawer-left-width;
+                }
+            }
+
+            .drawer.drawer-right {
+                left: auto;
+                right: calc(-#{$drawer-right-width} - 10px);
+                width: $drawer-right-width;
+                min-width: $drawer-right-width;
+                max-width: $drawer-right-width;
+                clip-path: none;
+                overscroll-behavior: auto;
+                transition: right 0.2s ease, top 0.2s ease, bottom 0.2s ease, visibility 0.2s ease, transform 0.5s ease;
+
+                &.show {
+                    left: auto;
+                    right: 0;
+                    width: $drawer-right-width;
+                    clip-path: none;
+                }
+            }
+
+            #page.drawers.show-drawer-right .popover-process-monitor,
+            #page.drawers.show-drawer-right .btn-footer-popover,
+            #page.drawers.show-drawer-right .btn-footer-communication {
+                right: calc(#{$drawer-right-width} + 2rem);
+            }
+
+            &:has(#page.drawers.show-drawer-right) .maintenancewarning {
+                right: calc(#{$drawer-right-width} + 5rem);
+            }
+        }
+
+        // Keep combination states on the window edges; Boost 5.3 repositions them beside main-inner.
+        &.pagelayout-standard,
+        &.limitedwidth {
+            &:has(#page.drawers.show-drawer-left):not(:has(#page.drawers.show-drawer-right)),
+            &:has(#page.drawers.show-drawer-right):not(:has(#page.drawers.show-drawer-left)),
+            &:has(#page.drawers.show-drawer-left.show-drawer-right) {
+                .drawer.drawer-left {
+                    left: calc(-#{$drawer-left-width} - 10px);
+                    right: auto;
+
+                    &.show {
+                        left: 0;
+                        right: auto;
+                    }
+                }
+
+                .drawer.drawer-right {
+                    left: auto;
+                    right: calc(-#{$drawer-right-width} - 10px);
+
+                    &.show {
+                        left: auto;
+                        right: 0;
+                    }
+                }
+            }
+
+            &:has(#page.drawers.show-drawer-right):not(:has(#page.drawers.show-drawer-left)) {
+                .drawer-toggles .drawer-left-toggle {
+                    left: 0;
+                    right: auto;
+                }
+            }
+
+            &:has(#page.drawers.show-drawer-left):not(:has(#page.drawers.show-drawer-right)) {
+                .drawer-toggles .drawer-right-toggle {
+                    left: auto;
+                    right: 0;
+                }
+            }
+        }
+    }
+}

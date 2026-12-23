@@ -215,6 +215,19 @@ if ($ADMIN->fulltree) {
         $setting->set_updatedcallback('theme_reset_all_caches');
         $page->add($setting);
     }
+
+    if (empty($subtheme)) {
+        // Drawer toggle style.
+        $name = 'theme_bambuco/drawertogglerstyle';
+        $title = get_string('drawertogglerstyle', 'theme_bambuco');
+        $description = get_string('drawertogglerstyle_desc', 'theme_bambuco');
+        $options = [
+            'floating' => get_string('drawertogglerstyle_floating', 'theme_bambuco'),
+            'anchored' => get_string('drawertogglerstyle_anchored', 'theme_bambuco'),
+        ];
+        $setting = new admin_setting_configselect($name, $title, $description, 'floating', $options);
+        $page->add($setting);
+    }
 }
 
 $settings->add('theme_bambuco', $page);

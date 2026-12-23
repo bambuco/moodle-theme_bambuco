@@ -574,7 +574,6 @@ a:not([class]) {
 }
 
 .drawer-toggles .drawer-toggler .btn {
-    background-color: var(--primary);
     border: 1px solid var(--primaryreverse);
     color: var(--primaryreverse);
 
@@ -752,6 +751,7 @@ a:not([class]) {
         .nav-link,
         .mds-nav-pill,
         .mds-nav-pill:visited {
+            --mds-bg-nav-pill-selected: transparent;
             color: var(--primaryreverse);
             border-bottom: 3px solid transparent;
             background-color: transparent;
@@ -771,6 +771,16 @@ a:not([class]) {
 }
 
 .drawer {
+    .drawerheading #courseindexdrawerheading {
+        .courseindex-link {
+            color: var(--primaryreverse);
+
+            &:hover {
+                color: var(--primaryreverse);
+            }
+        }
+    }
+
     #courseindexdrawercontrols {
         .btn.btn-icon,
         .courseindex-collapsemenu {
@@ -1332,8 +1342,8 @@ a:not([class]) {
         padding-right: 0;
     }
 
-    #page-my-index,
-    #page-site-index {
+    body.bbco-drawers-floating#page-my-index,
+    body.bbco-drawers-floating#page-site-index {
         .drawer-toggles .drawer-right-toggle {
             left: auto;
             right: 0;
